@@ -1,0 +1,99 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+' ================= МОДЕЛЬ ДАНИХ =================
+class FlightInfo <<Model>> {
+    - flightNumber: String
+    - airline: String
+    - aircraftWeightTons: double
+    - passengerCount: int
+    + FlightInfo(flightNumber: String, airline: String, aircraftWeightTons: double, passengerCount: int)
+    + getFlightNumber(): String
+    + getAirline(): String
+    + getAircraftWeightTons(): double
+    + getPassengerCount(): int
+}
+
+' ================= ІНТЕРФЕЙС СТРАТЕГІЇ =================
+interface TariffStrategy <<Strategy>> {
+    + calculateCost(flight: FlightInfo): double
+    + getSchemeName(): String
+    + log(message: String): void
+}
+
+' ================= КОНКРЕТНІ СТРАТЕГІЇ =================
+class WeightBasedTariff <<Concrete Strategy>> {
+    - ratePerTon: double
+    + WeightBasedTariff(ratePerTon: double)
+    + calculateCost(flight: FlightInfo): double
+    + getSchemeName(): String
+}
+
+class PassengerBasedTariff <<Concrete Strategy>> {
+    - ratePerPassenger: double
+    + PassengerBasedTariff(ratePerPassenger: double)
+    + calculateCost(flight: FlightInfo): double
+    + getSchemeName(): String
+}
+
+class FixedContractTariff <<Concrete Strategy>> {
+    - fixedAmount: double
+    + FixedContractTariff(fixedAmount: double)
+    + calculateCost(flight: FlightInfo): double
+    + getSchemeName(): String
+}
+
+class PreferentialTariff <<Concrete Strategy>> {
+    - baseRatePerTon: double
+    - discountPercent: double
+    + PreferentialTariff(baseRatePerTon: double, discountPercent: double)
+    + calculateCost(flight: FlightInfo): double
+    + getSchemeName(): String
+}
+
+class NightTariff <<Concrete Strategy>> {
+    - baseRatePerTon: double
+    - nightMultiplier: double
+    - lightingFee: double
+    + NightTariff(baseRatePerTon: double, nightMultiplier: double, lightingFee: double)
+    + calculateCost(flight: FlightInfo): double
+    + getSchemeName(): String
+}
+
+' ================= КОНТЕКСТ =================
+class BillingService <<Context>> {
+    - airlineName: String
+    - tariffStrategy: TariffStrategy
+    + BillingService(airlineName: String, tariffStrategy: TariffStrategy)
+    + setTariffStrategy(newStrategy: TariffStrategy): void
+    + calculateInvoice(flight: FlightInfo): double
+    - log(message: String): void
+}
+
+' ================= КЛІЄНТ =================
+class Task3Demo <<Client>> {
+    + {static} run(): void
+}
+
+' ================= ЗВ'ЯЗКИ (Relationships) =================
+
+' Реалізація інтерфейсу стратегії
+WeightBasedTariff ..|> TariffStrategy
+PassengerBasedTariff ..|> TariffStrategy
+FixedContractTariff ..|> TariffStrategy
+PreferentialTariff ..|> TariffStrategy
+NightTariff ..|> TariffStrategy
+
+' Агрегація: контекст утримує поточну стратегію
+BillingService o--> "1" TariffStrategy : tariffStrategy
+
+' Залежності від моделі рейсу
+BillingService ..> FlightInfo : виставляє рахунок для
+TariffStrategy ..> FlightInfo : розраховує вартість
+
+' Залежності клієнта
+Task3Demo ..> BillingService : створює та налаштовує
+Task3Demo ..> FlightInfo : створює
+Task3Demo ..> TariffStrategy : передає реалізації
+
+@enduml
