@@ -1,0 +1,82 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Flight <<Context>> {
+    - flightNumber : String
+    - gate : String
+    - currentState : FlightState
+    + Flight(flightNumber : String, gate : String)
+    + setState(state : FlightState) : void
+    + openCheckIn() : void
+    + registerPassenger(name : String) : void
+    + startBoarding() : void
+    + changeGate(newGate : String) : void
+    + depart() : void
+    + land() : void
+    + delay() : void
+    + resume() : void
+    + cancel() : void
+    + log(message : String) : void
+}
+
+interface FlightState <<State>> {
+    + {default} openCheckIn(flight : Flight) : void
+    + {default} registerPassenger(flight : Flight, name : String) : void
+    + {default} startBoarding(flight : Flight) : void
+    + {default} changeGate(flight : Flight, newGate : String) : void
+    + {default} depart(flight : Flight) : void
+    + {default} land(flight : Flight) : void
+    + {default} delay(flight : Flight) : void
+    + {default} resume(flight : Flight) : void
+    + {default} cancel(flight : Flight) : void
+}
+
+class ScheduledState <<ConcreteState>> {
+    + openCheckIn(flight : Flight) : void
+    + changeGate(flight : Flight, newGate : String) : void
+    + delay(flight : Flight) : void
+    + cancel(flight : Flight) : void
+}
+
+class CheckInState <<ConcreteState>> {
+    + registerPassenger(flight : Flight, name : String) : void
+    + startBoarding(flight : Flight) : void
+    + changeGate(flight : Flight, newGate : String) : void
+    + delay(flight : Flight) : void
+    + cancel(flight : Flight) : void
+}
+
+class BoardingState <<ConcreteState>> {
+    + depart(flight : Flight) : void
+    + delay(flight : Flight) : void
+    + cancel(flight : Flight) : void
+}
+
+class DepartedState <<ConcreteState>> {
+    + land(flight : Flight) : void
+}
+
+class DelayedState <<ConcreteState>> {
+    - previousState : FlightState
+    + DelayedState(previousState : FlightState)
+    + resume(flight : Flight) : void
+    + changeGate(flight : Flight, newGate : String) : void
+    + cancel(flight : Flight) : void
+}
+
+class LandedState <<ConcreteState>> {
+}
+
+class CanceledState <<ConcreteState>> {
+}
+
+Flight "1" o--> "1" FlightState : currentState
+ScheduledState ..|> FlightState
+CheckInState ..|> FlightState
+BoardingState ..|> FlightState
+DepartedState ..|> FlightState
+DelayedState ..|> FlightState
+LandedState ..|> FlightState
+CanceledState ..|> FlightState
+
+@enduml

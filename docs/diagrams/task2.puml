@@ -1,0 +1,51 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+abstract class FlightService <<AbstractClass>> {
+    # flightNumber : String
+    + FlightService(flightNumber : String)
+    + serviceFlight() : void <<final>>
+    # acceptAircraft() : void
+    # prepareForDeparture() : void
+    # releaseAircraft() : void
+    # {abstract} unload() : void
+    # {abstract} load() : void
+    # cleanCabin() : void
+    # log(message : String) : void
+}
+
+note right of FlightService::serviceFlight
+  Шаблонний метод (Template Method).
+  Задає незмінну послідовність етапів.
+end note
+
+note right of FlightService::cleanCabin
+  Хук (Hook) — необов'язковий етап
+  з поведінкою за замовчуванням.
+end note
+
+class PassengerFlightService <<ConcreteClass>> {
+    + PassengerFlightService(flightNumber : String)
+    # unload() : void
+    # cleanCabin() : void
+    # load() : void
+}
+
+class CargoFlightService <<ConcreteClass>> {
+    + CargoFlightService(flightNumber : String)
+    # unload() : void
+    # load() : void
+}
+
+class SanitaryFlightService <<ConcreteClass>> {
+    + SanitaryFlightService(flightNumber : String)
+    # unload() : void
+    # cleanCabin() : void
+    # load() : void
+}
+
+PassengerFlightService --|> FlightService
+CargoFlightService --|> FlightService
+SanitaryFlightService --|> FlightService
+
+@enduml
