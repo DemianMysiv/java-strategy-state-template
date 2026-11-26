@@ -2,13 +2,13 @@ package org.example;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("--- Демонстрація Завдання 1 ---");
+        System.out.println("--- Демонстрація Завдання 1 (Едуард) ---");
         runSituation1();
 
-        System.out.println("\n--- Демонстрація Завдання 2 ---");
+        System.out.println("\n--- Демонстрація Завдання 2 (Едуард) ---");
         runSituation2();
 
-        System.out.println("\n--- Демонстрація Завдання 3 ---");
+        System.out.println("\n--- Демонстрація Завдання 3 (Дем'ян — Strategy) ---");
         runSituation3();
     }
 
@@ -21,6 +21,6 @@ public class Main {
     }
 
     public static void runSituation3() {
-        // org.example.task3.Task3Demo.run();
+        org.example.task3.Task3Demo.run();
     }
 }
