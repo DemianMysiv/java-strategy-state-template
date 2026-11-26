@@ -1,7 +1,10 @@
 package org.example.task1;
 
-public class Main {
-    public static void main(String[] args) {
+public final class DemoTask1 {
+    private DemoTask1() {
+    }
+
+    public static void run() {
         System.out.println("--- Сценарій 1: Повний цикл рейсу ---");
         Flight flight1 = new Flight("PS-101");
         flight1.openRegistration();

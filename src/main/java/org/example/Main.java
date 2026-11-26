@@ -13,11 +13,11 @@ public class Main {
     }
 
     public static void runSituation1() {
-        // org.example.task1.Task1Demo.run();
+         org.example.task1.DemoTask1.run();
     }
 
     public static void runSituation2() {
-        // org.example.task2.Task2Demo.run();
+         org.example.task2.Main.runTask2();
     }
 
     public static void runSituation3() {
